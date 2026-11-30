@@ -13,7 +13,7 @@ Schedule::call(function() {
 
     $pendingContributions = PendingContribution::get();
 
-    if ($pendingContributions->count > 0)
+    if ($pendingContributions->count() > 0)
         Mail::to("contact@ssstuart.net")->send(new PendingContributionNotification($pendingContributions));
 })->weekly();
 
